@@ -1,1 +1,410 @@
-  
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eugene Zhizhikin, post-production producer</title>
+<meta name="description" content="Documentary director and post-production producer. Shorts, YouTube, documentary, AI series.">
+<style>
+:root{--bg:#0b0e13;--bg2:#0d1119;--text:#f2f6fa;--muted:#a7b4c2;--faint:#71808f;--teal:#2fe6c8;--accent:#4fb2ff;--line:rgba(255,255,255,.09)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit}img{max-width:100%}
+.wrap{max-width:72rem;margin:0 auto;padding:5rem 1.25rem}
+@media(min-width:640px){.wrap{padding:7rem 2rem}}
+header{position:sticky;top:0;z-index:50;background:rgba(11,14,19,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.head{max-width:72rem;margin:0 auto;padding:.85rem 1.25rem;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.5rem}
+.logo{margin-right:auto;display:flex;align-items:center;gap:.7rem;text-decoration:none;font-weight:800}
+.logo .ring{padding:2px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--accent))}
+.logo img{display:block;width:40px;height:40px;border-radius:50%;object-fit:cover}
+.logo:hover{color:var(--teal)}
+nav{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;order:3;width:100%}
+@media(min-width:820px){nav{order:0;width:auto}}
+nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:.95rem}nav a:hover{color:var(--teal)}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.5rem;border-radius:999px;background:linear-gradient(90deg,var(--teal),var(--accent));color:#04121f;font-weight:800;text-decoration:none;box-shadow:0 0 22px rgba(47,230,200,.28);transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 30px rgba(47,230,200,.45)}
+.btn.ghost{background:none;color:var(--text);border:1px solid rgba(255,255,255,.3);box-shadow:none}
+.btn.small{padding:.5rem 1rem;font-size:.9rem}
+.hero img.banner{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:center 18%}
+@media(min-width:1024px){.hero img.banner{height:72vh;aspect-ratio:auto}}
+
+/* Magic blue section dividers (on reload + scroll) */
+.glow{position:relative;height:1px;background:linear-gradient(90deg,transparent,var(--teal),var(--accent),transparent);box-shadow:0 0 18px rgba(47,230,200,.55)}
+.sec-beam{position:relative}
+.sec-beam::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:2px;pointer-events:none;opacity:0;
+  background:linear-gradient(90deg,transparent,rgba(79,178,255,.22) 18%,var(--accent) 48%,#9be0ff 50%,var(--accent) 52%,rgba(79,178,255,.22) 82%,transparent);
+  box-shadow:0 0 16px rgba(79,178,255,.75),0 0 32px rgba(47,230,200,.35);
+  transform:scaleX(.25);transform-origin:center;transition:opacity .5s ease,transform .85s cubic-bezier(.2,.8,.2,1)
+}
+.sec-beam.lit::after{opacity:1;transform:scaleX(1);animation:beamPulse 2.1s ease both}
+@keyframes beamPulse{
+  0%{filter:brightness(.8)}
+  45%{filter:brightness(1.85);box-shadow:0 0 22px rgba(79,178,255,.95),0 0 44px rgba(155,224,255,.55)}
+  100%{filter:brightness(1);box-shadow:0 0 14px rgba(79,178,255,.45)}
+}
+
+h1{font-size:clamp(2.7rem,7.5vw,5.4rem);line-height:1;letter-spacing:-.03em;margin:0}
+h2{font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-spacing:-.025em;margin:.8rem 0 0}
+.eyebrow{color:var(--teal);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem;margin:0}
+.lead{color:var(--muted);max-width:34rem;font-size:1.05rem}
+.hero-grid{display:grid;gap:2rem;align-items:end}@media(min-width:1024px){.hero-grid{grid-template-columns:1.08fr .92fr}}
+.badges{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;list-style:none;padding:0;color:var(--muted);font-weight:600;font-size:.92rem}
+.badges li::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 8px var(--teal);margin-right:.5rem}
+.routes{display:grid;gap:.8rem;margin-top:2rem}@media(min-width:640px){.routes{grid-template-columns:repeat(3,1fr)}}
+.route{border:1px solid var(--line);border-radius:1rem;padding:1.1rem;text-decoration:none;background:rgba(255,255,255,.02)}
+.route:hover{border-color:var(--teal)}.route b{display:block}.route span{color:var(--muted);font-size:.92rem}
+section.alt{background:var(--bg2)}
+.small-link{color:var(--teal);font-weight:700;text-decoration:none}.small-link:hover{text-decoration:underline}
+/* Video grids: flex, so an odd last item centres itself. To add a video,
+   copy one whole figure block and change data-src and the caption. */
+.grid{display:flex;flex-wrap:wrap;justify-content:center;gap:1.4rem;margin-top:3rem}
+figure.video{margin:0}
+figure.video.h{flex:0 1 100%}figure.video.v{flex:0 1 calc(50% - .7rem)}
+@media(min-width:640px){figure.video.h{flex-basis:calc(50% - .7rem)}figure.video.v{flex-basis:calc(33.333% - .95rem)}}
+@media(min-width:1024px){figure.video.h{flex-basis:calc(33.333% - .95rem)}figure.video.v{flex-basis:calc(25% - 1.05rem)}}
+.grid.wide figure.video{flex-basis:100%}
+.thumb{position:relative;display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:1rem;overflow:hidden;background:#111826;cursor:pointer}
+figure.h .thumb{aspect-ratio:16/9}figure.v .thumb{aspect-ratio:9/16}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.thumb::after{content:"▶";position:absolute;inset:0;display:grid;place-items:center;font-size:1.6rem;color:#fff;text-shadow:0 0 18px rgba(47,230,200,.9);background:radial-gradient(circle at center,rgba(4,18,31,.25),transparent 60%)}
+.thumb:hover{border-color:var(--teal);box-shadow:0 0 24px rgba(47,230,200,.35)}
+figcaption{margin-top:.6rem}figcaption strong{display:block}figcaption small{color:var(--muted)}
+.split{display:grid;gap:2.5rem;align-items:center}@media(min-width:820px){.split{grid-template-columns:1fr 1fr}}
+.split img.photo{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:1rem;border:1px solid var(--line)}
+.loop{width:min(320px,80vw);aspect-ratio:1;object-fit:cover;mix-blend-mode:screen}
+ul.ticks{list-style:none;padding:0;display:grid;gap:1.1rem;font-weight:600}
+ul.ticks li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 10px var(--teal);margin-right:.8rem}
+.alina{position:relative;overflow:hidden;border-radius:1rem;border:1px solid var(--line);margin-top:2.5rem}
+.alina>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.alina .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,14,19,.92),rgba(11,14,19,.55) 45%,rgba(11,14,19,.15))}
+.alina .inner{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:1rem}
+.steps{display:grid;gap:2rem;list-style:none;padding:0}@media(min-width:640px){.steps{grid-template-columns:1fr 1fr}}
+.steps .num{color:var(--teal);font-weight:800}.steps h3{margin:.3rem 0}.steps p{color:var(--muted);margin:0}
+.contact{text-align:center}.contact .lead{margin-inline:auto}
+footer{border-top:1px solid var(--line);color:var(--muted)}
+.foot{max-width:72rem;margin:0 auto;padding:2.2rem 1.25rem;display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center}
+.modal{position:fixed;inset:0;z-index:80;background:rgba(4,7,11,.88);backdrop-filter:blur(8px);display:none;place-items:center;padding:1rem}
+.modal.open{display:grid}
+.modal .box{position:relative;width:min(1100px,94vw)}.modal .box.vertical{width:min(92vw,calc((100dvh - 8rem)*9/16))}
+.modal iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:1rem;background:#000;display:block}
+.modal .box.vertical iframe{aspect-ratio:9/16}
+.modal .nav-btn{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(8,12,18,.8);color:#fff;font-size:1.1rem;cursor:pointer}
+.modal .prev{left:-3.2rem}.modal .next{right:-3.2rem}
+@media(max-width:1200px){.modal .prev{left:.5rem}.modal .next{right:.5rem}}
+.modal .close{position:absolute;right:0;top:-3.2rem;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(8,12,18,.8);color:#fff;font-size:1.1rem;cursor:pointer}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sec-beam::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="head">
+  <a class="logo" href="https://videoproduction.top" aria-label="Eugene Zhizhikin, home"><span class="ring"><img src="img/logo.jpg" alt="Eugene Zhizhikin"></span>Eugene Zhizhikin</a>
+  <nav aria-label="Sections">
+    <a href="#showreel" data-centre="showreel-player">Showreel</a>
+    <a href="#shorts">Shorts</a>
+    <a href="#youtube">YouTube</a>
+    <a href="#snc" data-centre="snc-videos">AI-series</a>
+    <a href="#documentary">Documentary</a>
+    <a href="#ai-lab">AI Lab</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a class="btn ghost small" href="#contact">Work with me</a>
+</div></header>
+<main>
+<section class="hero sec-beam">
+  <img class="banner" src="img/banner.jpg" alt="Eugene Zhizhikin, post-production producer, beside editing monitors">
+  <div class="glow"></div>
+  <div class="wrap" style="padding-top:3.5rem">
+    <div class="hero-grid">
+      <h1>Your footage.<br>My final cut.</h1>
+      <div>
+        <p class="lead">I'm Eugene Zhizhikin. For 20+ years, broadcasters, brands and YouTube creators have trusted me to turn messy material into finished films: structure, edit, sound, colour, delivery.</p>
+        <p><a class="btn" href="#showreel" data-centre="showreel-player">▶ Watch my showreel</a> <a class="btn ghost" href="#contact">Work with me →</a></p>
+      </div>
+    </div>
+    <ul class="badges"><li>50+ documentary films directed</li><li>Broadcast delivery</li><li>You work with me directly</li></ul>
+    <div class="routes">
+      <a class="route" href="#documentary"><b>Hire me for documentary →</b><span>Long-form structure, broadcast delivery</span></a>
+      <a class="route" href="#shorts"><b>Hire me for Shorts &amp; Reels →</b><span>Vertical videos, produced end to end</span></a>
+      <a class="route" href="#youtube"><b>Hire me for YouTube →</b><span>Retention-first editing and packaging</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="showreel" class="sec-beam"><div class="wrap">
+  <div class="split">
+    <div><p class="eyebrow">01 · Showreel</p><h2>Watch me work</h2>
+    <p class="lead">My range in one place: pace, structure and finish, before we talk.</p></div>
+    <figure style="margin:0"><img class="photo" src="img/edit-suite.jpg" alt="Dark edit suite with monitors on an editing timeline" loading="lazy">
+    <figcaption><small>Where the final cut happens</small></figcaption></figure>
+  </div>
+  <div class="grid wide">
+    <!-- Copy a figure block like this to add a video. Change data-src and caption. -->
+    <figure class="video h" id="showreel-player" data-src="https://youtu.be/qprjjlqYIO8">
+      <div class="frame"><button class="thumb" type="button" aria-label="Play SHOWREEL 2026"></button></div>
+      <figcaption><strong>SHOWREEL 2026</strong><small>Eugene Zhizhikin</small></figcaption>
+    </figure>
+  </div>
+</div></section>
+
+<section id="shorts" class="alt sec-beam"><span id="work"></span><div class="wrap">
+  <p class="eyebrow">02 · Shorts &amp; Reels</p><h2>My Shorts and Reels</h2>
+  <p class="lead">Vertical videos I produce end to end: idea, hook, edit, captions, delivery.</p>
+  <div class="grid">
+      <figure class="video v" data-src="https://youtube.com/shorts/kokf9gLvn7Y"><div class="frame"><button class="thumb" type="button" aria-label="Play Short 01"></button></div></figure>
+      <figure class="video v" data-src="https://youtube.com/shorts/N0RhFCy0bsw"><div class="frame"><button class="thumb" type="button" aria-label="Play Short 02"></button></div></figure>
+      <figure class="video v" data-src="https://youtube.com/shorts/Yg-5BU5_pwY"><div class="frame"><button class="thumb" type="button" aria-label="Play Short 03"></button></div></figure>
+      <figure class="video v" data-src="https://youtube.com/shorts/jY2FNcKjv9A"><div class="frame"><button class="thumb" type="button" aria-label="Play Short 04"></button></div></figure>
+      <figure class="video v" data-src="https://youtube.com/shorts/u4Elkgoxy4g"><div class="frame"><button class="thumb" type="button" aria-label="Play Short 05"></button></div></figure>
+      <figure class="video v" data-src="https://youtube.com/shorts/ktgfCWl9OLk"><div class="frame"><button class="thumb" type="button" aria-label="Play Short 06"></button></div></figure>
+      <figure class="video v" data-src="https://youtube.com/shorts/DwjH6vdQm6s"><div class="frame"><button class="thumb" type="button" aria-label="Play Short 07"></button></div></figure>
+      <figure class="video v" data-src="https://youtube.com/shorts/OKiIr70oNYA"><div class="frame"><button class="thumb" type="button" aria-label="Play Short 08"></button></div></figure>
+  </div>
+</div></section>
+
+<section id="youtube" class="sec-beam"><div class="wrap">
+  <p class="eyebrow">03 · YouTube</p><h2>I edit YouTube videos</h2>
+  <p class="lead">Retention-first editing and packaging for creators who need viewers to stay, not just click.</p>
+  <p><a class="small-link" href="https://www.youtube.com/channel/UCSQugCAcKYnWQDSDVA2x2rg" target="_blank" rel="noopener">YouTube channel @EugeneZhizhikin ↗</a></p>
+  <div class="grid">
+      <figure class="video h" data-src="https://youtu.be/uDA_LEHjInI"><div class="frame"><button class="thumb" type="button" aria-label="Play Promo for TECH5"></button></div><figcaption><strong>Promo for TECH5</strong><small>producer, cameraman, post-production</small></figcaption></figure>
+      <figure class="video h" data-src="https://www.youtube.com/watch?v=DHh5XWnuelE"><div class="frame"><button class="thumb" type="button" aria-label="Play Multicam interview"></button></div><figcaption><strong>Multicam interview</strong><small>post-production</small></figcaption></figure>
+      <figure class="video h" data-src="https://youtu.be/SjWAG-LXajg"><div class="frame"><button class="thumb" type="button" aria-label="Play AI-generated series"></button></div><figcaption><strong>AI-generated series</strong><small>producer, creator, editor</small></figcaption></figure>
+      <figure class="video h" data-src="https://youtu.be/y4iUAlscDns"><div class="frame"><button class="thumb" type="button" aria-label="Play Satisfying Content sample"></button></div><figcaption><strong>Satisfying Content sample</strong><small>cameraman, production, post-production</small></figcaption></figure>
+      <figure class="video h" data-src="https://youtu.be/Cs3Fvm09-XY"><div class="frame"><button class="thumb" type="button" aria-label="Play POS Video &amp; Digital Signage Promo"></button></div><figcaption><strong>POS Video &amp; Digital Signage Promo</strong><small>Commercial Editing Showcase</small></figcaption></figure>
+      <figure class="video h" data-src="https://www.youtube.com/watch?v=3KxfvBWL1OY"><div class="frame"><button class="thumb" type="button" aria-label="Play Long-form YouTube video"></button></div><figcaption><strong>Long-form YouTube video</strong><small>video edit, motion graphics</small></figcaption></figure>
+      <figure class="video h" data-src="https://www.youtube.com/watch?v=Ymx4hwCsia4"><div class="frame"><button class="thumb" type="button" aria-label="Play Long-form YouTube video"></button></div><figcaption><strong>Long-form YouTube video</strong><small>video edit, motion graphics</small></figcaption></figure>
+      <figure class="video h" data-src="https://www.youtube.com/watch?v=YYw8hmYuoUs"><div class="frame"><button class="thumb" type="button" aria-label="Play Long-form YouTube video"></button></div><figcaption><strong>Long-form YouTube video</strong><small>video edit, motion graphics</small></figcaption></figure>
+      <figure class="video h" data-src="https://www.youtube.com/watch?v=_yOpttxWZF4"><div class="frame"><button class="thumb" type="button" aria-label="Play Long-form YouTube video"></button></div><figcaption><strong>Long-form YouTube video</strong><small>video edit, motion graphics</small></figcaption></figure>
+  </div>
+</div></section>
+
+<section id="superbike" class="alt sec-beam"><div class="wrap">
+  <p class="eyebrow">04 · Standalone project</p><h2>Superbike. Inside</h2>
+  <p class="lead">Documentary series in three episodes. Three episodes, complete.</p>
+  <p><a class="small-link" href="https://www.youtube.com/playlist?list=PLQ5g4fBGdn5-CpwPGsj1-8qw2yyERxINj" target="_blank" rel="noopener">Full playlist on YouTube ↗</a></p>
+  <div class="grid">
+      <figure class="video h" data-src="https://youtu.be/IjQIpIX_1tw"><div class="frame"><button class="thumb" type="button" aria-label="Play Series"></button></div><figcaption><strong>Series</strong><small>Episode #1</small></figcaption></figure>
+      <figure class="video h" data-src="https://youtu.be/gbieDFVw4OI"><div class="frame"><button class="thumb" type="button" aria-label="Play Series"></button></div><figcaption><strong>Series</strong><small>Episode #2</small></figcaption></figure>
+      <figure class="video h" data-src="https://youtu.be/1VSzs4dg0gc"><div class="frame"><button class="thumb" type="button" aria-label="Play Series"></button></div><figcaption><strong>Series</strong><small>Episode #3</small></figcaption></figure>
+  </div>
+</div></section>
+
+<!-- Legacy anchor: index.html#snc is already shared with HR. Do not rename. -->
+<section id="snc" class="sec-beam"><div class="wrap">
+  <div class="split">
+    <div><p class="eyebrow">05 · Generative comedy series</p><h2>Scientists Need Coffee</h2>
+    <p class="lead">My generative comedy series. All eight episodes are here, watch without leaving the page.</p></div>
+    <video class="loop" src="img/loop/hero-to-left-web.mp4" poster="img/loop/hero-to-left-poster.jpg" autoplay muted loop playsinline aria-label="Eugene pointing left, with a blue particle beam"></video>
+  </div>
+  <div class="grid" id="snc-videos">
+      <figure class="video v" data-src="https://youtube.com/shorts/ygYCkZqDOqE"><div class="frame"><button class="thumb" type="button" aria-label="Play Episode 1."></button></div><figcaption><strong>Episode 1.</strong><small>What Marie Curie ACTUALLY Discovered</small></figcaption></figure>
+      <figure class="video v" data-src="https://youtube.com/shorts/_bcfEeW-uZU"><div class="frame"><button class="thumb" type="button" aria-label="Play Episode 2."></button></div><figcaption><strong>Episode 2.</strong><small>Mendeleev&#x27;s Secret Element!</small></figcaption></figure>
+      <figure class="video v" data-src="https://youtube.com/shorts/oqtPvcsDVf8"><div class="frame"><button class="thumb" type="button" aria-label="Play Episode 3."></button></div><figcaption><strong>Episode 3.</strong><small>Heisenberg and Schrödinger Explain</small></figcaption></figure>
+      <figure class="video v" data-src="https://youtube.com/shorts/niV-bYcZbf0"><div class="frame"><button class="thumb" type="button" aria-label="Play Episode 4."></button></div><figcaption><strong>Episode 4.</strong><small>How Edison STOLE Coffee from Tesla</small></figcaption></figure>
+      <figure class="video v" data-src="https://youtube.com/shorts/hW1Z8xccJ-I"><div class="frame"><button class="thumb" type="button" aria-label="Play Episode 5."></button></div><figcaption><strong>Episode 5.</strong><small>Fahrenheit vs. Celsius: How to BREW Coffee the Right Way</small></figcaption></figure>
+      <figure class="video v" data-src="https://youtube.com/shorts/Vj4LI2UAKkg"><div class="frame"><button class="thumb" type="button" aria-label="Play Episode 6."></button></div><figcaption><strong>Episode 6.</strong><small>Alexander Bell: The First Telephone Call…</small></figcaption></figure>
+      <figure class="video v" data-src="https://youtube.com/shorts/i-ese64nf6c"><div class="frame"><button class="thumb" type="button" aria-label="Play Episode 7."></button></div><figcaption><strong>Episode 7.</strong><small>James Watt and DOUBLE ARMSTRONG Coffee!</small></figcaption></figure>
+      <figure class="video v" data-src="https://youtube.com/shorts/PtNHgHz7Fr0"><div class="frame"><button class="thumb" type="button" aria-label="Play Episode 8."></button></div><figcaption><strong>Episode 8.</strong><small>Isaac Newton&#x27;s Ultimate Law of Physics!</small></figcaption></figure>
+  </div>
+</div></section>
+
+<section id="ai-lab" class="alt sec-beam"><div class="wrap">
+  <p class="eyebrow">06 · AI Lab</p><h2>Alina is my AI avatar</h2>
+  <p class="lead">I test content mechanics and automations on my own project first, so clients get formats that already work.</p>
+  <div class="alina">
+    <img src="img/alina-band.jpg" alt="" loading="lazy"><div class="shade"></div>
+    <div class="inner">
+      <video class="loop" src="img/loop/hero-to-right-web.mp4" poster="img/loop/hero-to-right-poster.jpg" autoplay muted loop playsinline aria-label="Eugene pointing right, with a blue particle beam"></video>
+      <div><a class="btn" href="https://www.instagram.com/alina.own.rhythm/" target="_blank" rel="noopener">Meet Alina →</a>
+      <p style="margin:.5rem 0 0">Alina.Own.Rhythm</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="more-shorts" class="sec-beam"><div class="wrap">
+  <p class="eyebrow">07 · Shorts &amp; Reels</p><h2>More of my Shorts and Reels</h2>
+  <p class="lead">The rest of the feed: experiments, cutdowns and everyday formats.</p>
+  <div class="grid">
+      <figure class="video v" data-src="https://youtube.com/shorts/Ht8GgQwVSqU"><div class="frame"><button class="thumb" type="button" aria-label="Play Short 09"></button></div></figure>
+      <figure class="video v" data-src="https://youtube.com/shorts/0WaOWiVizBo"><div class="frame"><button class="thumb" type="button" aria-label="Play Short 10"></button></div></figure>
+      <figure class="video v" data-src="https://youtube.com/shorts/MisHARKWlnM"><div class="frame"><button class="thumb" type="button" aria-label="Play Short 11"></button></div></figure>
+  </div>
+</div></section>
+
+<section id="documentary" class="alt sec-beam"><div class="wrap">
+  <p class="eyebrow">08 · Documentary &amp; TV</p><h2>Long-form, held together</h2>
+  <p class="lead">For broadcasters and producers who need structure, not just assembly.</p>
+  <p><a class="small-link" href="https://docs.google.com/document/d/1uKFScao8DLqXQc-5i0Qr8ww3CPjHeMcRTA2epDVJ74k/edit?usp=sharing" target="_blank" rel="noopener">Filmography online ↗</a></p>
+  <div class="split" style="margin-top:2.5rem">
+    <ul class="ticks"><li>Story structure from raw footage</li><li>Edit supervision and pacing</li><li>Sound, colour and finishing</li><li>Broadcast delivery and QC</li></ul>
+    <img class="photo" src="img/timeline.jpg" alt="Glowing blocks on an editing timeline" loading="lazy">
+  </div>
+  <div class="grid">
+      <figure class="video h" data-src="https://youtu.be/0gdMoK61gzw"><div class="frame"><button class="thumb" type="button" aria-label="Play Boy&#x27;s Dream"></button></div><figcaption><strong>Boy&#x27;s Dream</strong><small>writer, director</small></figcaption></figure>
+      <figure class="video h" data-src="https://www.youtube.com/watch?v=GcJwr-CGEOc"><div class="frame"><button class="thumb" type="button" aria-label="Play Documentary film trailer: To live as meccano"></button></div><figcaption><strong>Documentary film trailer: To live as meccano</strong><small>producer, director, screenwriter</small></figcaption></figure>
+      <figure class="video h" data-src="https://www.youtube.com/watch?v=CEoXsEIsNXU"><div class="frame"><button class="thumb" type="button" aria-label="Play Holy Matron. Come to me as if I were alive"></button></div><figcaption><strong>Holy Matron. Come to me as if I were alive</strong><small>director, post-producer</small></figcaption></figure>
+      <figure class="video h" data-src="https://youtu.be/x8hXia9rRfE"><div class="frame"><button class="thumb" type="button" aria-label="Play Indian yogas among us, and we are among them"></button></div><figcaption><strong>Indian yogas among us, and we are among them</strong><small>director, post-producer</small></figcaption></figure>
+      <figure class="video h" data-src="https://youtu.be/lfBNRdxAgy4"><div class="frame"><button class="thumb" type="button" aria-label="Play Tatyana Vedeneeva | Hello, I&#x27;m your Tanya!"></button></div><figcaption><strong>Tatyana Vedeneeva | Hello, I&#x27;m your Tanya!</strong><small>director, post-producer</small></figcaption></figure>
+      <figure class="video h" data-src="https://youtu.be/OzR2yFBSdw8"><div class="frame"><button class="thumb" type="button" aria-label="Play Oleg Yankovskiy | I have the misfortune to be immortal"></button></div><figcaption><strong>Oleg Yankovskiy | I have the misfortune to be immortal</strong><small>director, post-producer</small></figcaption></figure>
+  </div>
+</div></section>
+
+<section id="reportage" class="sec-beam"><div class="wrap">
+  <p class="eyebrow">09 · Reportage &amp; Videography</p><h2>I shoot, too</h2>
+  <p class="lead" style="max-width:42rem">Not only the edit. When there is no crew, I arrive with a camera and leave with a story, shot with the final cut already in mind.</p>
+  <ul class="ticks">
+    <li>One-person crew: camera, sound, light</li>
+    <li>Interviews that feel like conversations</li>
+    <li>Events and behind the scenes</li>
+    <li>B-roll an editor will thank me for, because the editor is me</li>
+  </ul>
+  <div class="grid">
+      <figure class="video h" data-src="https://youtu.be/9SIcyf2xGFA"><div class="frame"><button class="thumb" type="button" aria-label="Play DUCKY: Born in 72 Hours | Biker Build-Off"></button></div><figcaption><strong>DUCKY: Born in 72 Hours | Biker Build-Off</strong><small>Scriptwriter / Story Director / Editor (Client Footage)</small></figcaption></figure>
+      <figure class="video h" data-src="https://youtu.be/hfZcUID_0rU"><div class="frame"><button class="thumb" type="button" aria-label="Play Event reportage / Dynamic editing"></button></div><figcaption><strong>Event reportage / Dynamic editing</strong><small>cameraman, video-editor</small></figcaption></figure>
+      <figure class="video h" data-src="https://youtu.be/FjLEuIKTKXM"><div class="frame"><button class="thumb" type="button" aria-label="Play Event reportage / Dynamic editing"></button></div><figcaption><strong>Event reportage / Dynamic editing</strong><small>cameraman, video-editor</small></figcaption></figure>
+      <figure class="video h" data-src="https://youtu.be/oA3E6eU2tj8"><div class="frame"><button class="thumb" type="button" aria-label="Play Event reportage"></button></div><figcaption><strong>Event reportage</strong><small>cameraman, video-editor</small></figcaption></figure>
+      <figure class="video h" data-src="https://youtu.be/eT6pKs6Vl_4"><div class="frame"><button class="thumb" type="button" aria-label="Play Event reportage / Dynamic editing"></button></div><figcaption><strong>Event reportage / Dynamic editing</strong><small>cameraman, video-editor</small></figcaption></figure>
+      <figure class="video h" data-src="https://youtu.be/jClkjRJDEFg"><div class="frame"><button class="thumb" type="button" aria-label="Play Archive footages editing"></button></div><figcaption><strong>Archive footages editing</strong><small>post-production</small></figcaption></figure>
+      <figure class="video h" data-src="https://youtu.be/OU56xN-74go"><div class="frame"><button class="thumb" type="button" aria-label="Play Reportage (promo reel)"></button></div><figcaption><strong>Reportage (promo reel)</strong><small>cameraman, post-production</small></figcaption></figure>
+  </div>
+</div></section>
+
+<section id="music-videos" class="alt sec-beam"><div class="wrap">
+  <p class="eyebrow">10 · Music Videos</p><h2>Music videos</h2>
+  <p class="lead">Producer, cameraman, post-production. Clips I shot and finished myself.</p>
+  <div class="grid">
+      <figure class="video h" data-src="https://youtu.be/LzA3O3ZDH5k"><div class="frame"><button class="thumb" type="button" aria-label="Play BARDAK band | My nurse"></button></div><figcaption><strong>BARDAK band | My nurse</strong><small>producer, cameraman, post-production</small></figcaption></figure>
+      <figure class="video h" data-src="https://youtu.be/oUq6wtzmOsk"><div class="frame"><button class="thumb" type="button" aria-label="Play CHPOK&#x27;s band | Promo"></button></div><figcaption><strong>CHPOK&#x27;s band | Promo</strong><small>producer, cameraman, post-production</small></figcaption></figure>
+      <figure class="video h" data-src="https://youtu.be/mL-Fi-RmjGc"><div class="frame"><button class="thumb" type="button" aria-label="Play BARDAK band | BARDAK"></button></div><figcaption><strong>BARDAK band | BARDAK</strong><small>producer, cameraman, post-production</small></figcaption></figure>
+  </div>
+</div></section>
+
+<section id="motion-graphics" class="sec-beam"><div class="wrap">
+  <p class="eyebrow">11 · Motion Graphics</p><h2>Motion graphics</h2>
+  <p class="lead">CGI packages and promo graphics, built inside the edit, not bolted on after.</p>
+  <div class="grid">
+      <figure class="video h" data-src="https://youtu.be/cK_0ISCOMFI"><div class="frame"><button class="thumb" type="button" aria-label="Play CGI package, Boys&#x27; dream"></button></div><figcaption><strong>CGI package, Boys&#x27; dream</strong><small>for documentary film</small></figcaption></figure>
+      <figure class="video h" data-src="https://youtu.be/uDA_LEHjInI"><div class="frame"><button class="thumb" type="button" aria-label="Play CGI promo-footage"></button></div><figcaption><strong>CGI promo-footage</strong><small>for YouTube channel TECH5</small></figcaption></figure>
+  </div>
+</div></section>
+
+<section id="process" class="alt sec-beam"><span id="about"></span><div class="wrap">
+  <div class="split">
+    <div>
+      <p class="eyebrow">12 · How it works</p><h2>You work with me directly</h2>
+      <p class="lead">No agency layer. The person you brief is the person in the edit.</p>
+      <ol class="steps">
+        <li><span class="num">01</span><h3>Structure</h3><p>Find the story in the material</p></li>
+        <li><span class="num">02</span><h3>Edit</h3><p>Pace, rhythm, performance</p></li>
+        <li><span class="num">03</span><h3>Finish</h3><p>Sound, colour, graphics</p></li>
+        <li><span class="num">04</span><h3>Deliver</h3><p>Masters for broadcast, web and feeds</p></li>
+      </ol>
+      <p class="lead" style="max-width:42rem">I have directed over 50 documentary films, including internationally awarded projects, and led post-production for nationally broadcast content. As a post-producer at Channel One Russia, I managed complex pipelines and delivered under tight deadlines.</p>
+      <p><a class="btn" href="https://docs.google.com/document/d/1sW4NvkrpRWet-2_XR9-9_OU3rRT8LGUEBm2UbsJ-Oxw/edit?usp=sharing" target="_blank" rel="noopener">CV online ↗</a></p>
+    </div>
+    <video class="loop" style="justify-self:center" src="img/loop/hero-step-web.mp4" poster="img/loop/hero-step-poster.jpg" autoplay muted loop playsinline aria-label="Eugene giving a thumbs up"></video>
+  </div>
+</div></section>
+
+<section id="contact"><span id="contacts"></span><div class="wrap contact">
+  <p class="eyebrow">13 · Contact</p><h2>Tell me what you are making</h2>
+  <p class="lead">Documentary, Shorts, YouTube or a series. One message is enough to start.</p>
+  <p><a class="btn" href="mailto:Eugene.Zhizhikin@gmail.com">Email me</a>
+     <a class="btn" href="https://t.me/EugeneZhizhikin" target="_blank" rel="noopener">Telegram</a></p>
+  <p><a class="btn ghost small" href="https://docs.google.com/document/d/1sW4NvkrpRWet-2_XR9-9_OU3rRT8LGUEBm2UbsJ-Oxw/edit?usp=sharing" target="_blank" rel="noopener">CV online ↗</a></p>
+  <p style="color:var(--muted)">Based in Novi Sad, Serbia. Working remotely worldwide.</p>
+</div></section>
+</main>
+<footer><div class="foot">
+  <span style="margin-right:auto"><b>Eugene Zhizhikin</b> · Documentary director &amp; post-production producer</span>
+  <nav><a href="#showreel" data-centre="showreel-player">Showreel</a><a href="#shorts">Shorts</a><a href="#youtube">YouTube</a><a href="#documentary">Documentary</a><a href="#ai-lab">AI Lab</a><a href="#contact">Contact</a></nav>
+  <span>© 2026</span>
+</div></footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Video player">
+  <div class="box" id="modal-box">
+    <button class="nav-btn prev" id="modal-prev" type="button" aria-label="Previous video">←</button>
+    <button class="nav-btn next" id="modal-next" type="button" aria-label="Next video">→</button>
+    <button class="close" id="modal-close" type="button" aria-label="Close player">✕</button>
+    <div id="modal-frame"></div>
+  </div>
+</div>
+<script>
+// Thumbnails are built from the YouTube link in data-src. Nothing to edit here.
+function ytId(url){var m=url.match(/(?:youtu\.be\/|shorts\/|watch\?v=)([\w-]{11})/);return m?m[1]:null}
+var figs=Array.prototype.slice.call(document.querySelectorAll('figure.video'));
+var cur=-1;
+figs.forEach(function(f,i){
+  var id=ytId(f.dataset.src),btn=f.querySelector('.thumb');
+  if(id&&btn){var img=document.createElement('img');img.loading='lazy';img.alt='';
+    img.src='https://i.ytimg.com/vi/'+id+(f.classList.contains('v')?'/oardefault.jpg':'/hqdefault.jpg');
+    img.onerror=function(){img.src='https://i.ytimg.com/vi/'+id+'/hqdefault.jpg'};
+    btn.appendChild(img);
+    btn.addEventListener('click',function(){openPlayer(i)});
+  }
+});
+var modal=document.getElementById('modal'),box=document.getElementById('modal-box'),frame=document.getElementById('modal-frame');
+function openPlayer(i){
+  if(i<0||i>=figs.length)return;
+  var id=ytId(figs[i].dataset.src);if(!id)return;
+  cur=i;
+  box.classList.toggle('vertical',figs[i].classList.contains('v'));
+  frame.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0" allow="autoplay;encrypted-media;picture-in-picture" allowfullscreen title="Video"></iframe>';
+  modal.classList.add('open');document.body.style.overflow='hidden';
+}
+function closePlayer(){modal.classList.remove('open');frame.innerHTML='';document.body.style.overflow='';cur=-1}
+document.getElementById('modal-close').addEventListener('click',closePlayer);
+document.getElementById('modal-prev').addEventListener('click',function(){openPlayer((cur-1+figs.length)%figs.length)});
+document.getElementById('modal-next').addEventListener('click',function(){openPlayer((cur+1)%figs.length)});
+modal.addEventListener('click',function(e){if(e.target===modal)closePlayer()});
+document.addEventListener('keydown',function(e){
+  if(!modal.classList.contains('open'))return;
+  if(e.key==='Escape')closePlayer();
+  if(e.key==='ArrowLeft')openPlayer((cur-1+figs.length)%figs.length);
+  if(e.key==='ArrowRight')openPlayer((cur+1)%figs.length);
+});
+
+// Pause off-screen loop videos to keep scrolling smooth
+var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var loops=document.querySelectorAll('video.loop');
+if(!reduced&&'IntersectionObserver'in window){
+  var vio=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting)e.target.play().catch(function(){});else e.target.pause()});
+  },{threshold:.15});
+  loops.forEach(function(v){vio.observe(v)});
+}
+
+// Magic blue beam pulse on reload & scroll
+var beams=document.querySelectorAll('.sec-beam');
+function pulseBeam(el){el.classList.remove('lit');void el.offsetWidth;el.classList.add('lit')}
+if('IntersectionObserver'in window){
+  var bio=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting)pulseBeam(e.target)});
+  },{threshold:.08});
+  beams.forEach(function(b){bio.observe(b)});
+}
+beams.forEach(function(b,idx){
+  if(b.getBoundingClientRect().top<window.innerHeight*1.2)setTimeout(function(){pulseBeam(b)},140+idx*110);
+});
+
+// Centre the target videos in the viewport, not the top of the block.
+function centreOn(id,smooth){
+  var el=document.getElementById(id);if(!el)return;
+  el.scrollIntoView({block:'center',behavior:(smooth&&!reduced)?'smooth':'auto'});
+}
+document.querySelectorAll('[data-centre]').forEach(function(a){
+  a.addEventListener('click',function(e){
+    e.preventDefault();
+    history.pushState(null,'',a.getAttribute('href'));
+    centreOn(a.dataset.centre,true);
+  });
+});
+function centreFromHash(){
+  if(location.hash==='#snc')centreOn('snc-videos',false);
+  if(location.hash==='#showreel')centreOn('showreel-player',false);
+}
+window.addEventListener('hashchange',centreFromHash);
+window.addEventListener('load',function(){setTimeout(centreFromHash,60)});
+</script>
+</body>
+</html>
