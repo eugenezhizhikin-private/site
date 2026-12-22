@@ -74,30 +74,23 @@ figure.h .thumb{aspect-ratio:16/9}figure.v .thumb{aspect-ratio:9/16}
 .thumb::after{content:"▶";position:absolute;inset:0;display:grid;place-items:center;font-size:1.6rem;color:#fff;text-shadow:0 0 18px rgba(47,230,200,.9);background:radial-gradient(circle at center,rgba(4,18,31,.25),transparent 60%)}
 .thumb:hover{border-color:var(--teal);box-shadow:0 0 24px rgba(47,230,200,.35)}
 figcaption{margin-top:.6rem}figcaption strong{display:block}figcaption small{color:var(--muted)}
-.split{display:grid;gap:2.5rem;align-items:center}@media(min-width:820px){.split{grid-template-columns:1fr 1fr}}
+.split{display:grid;gap:2.5rem;align-items:center}
+@media(min-width:820px){.split{grid-template-columns:1fr 1fr}}
 .split img.photo{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:1rem;border:1px solid var(--line)}
-.split{align-items:center}
-.split figure video.suite-loop{
+.split figure.suite-box{
+  margin:0;
+  border-radius:1rem;
+  overflow:hidden;
+  border:1px solid var(--line);
+  background:var(--bg2);
+}
+.split figure.suite-box video.suite-loop{
   display:block;
   width:100%;
-  max-width:340px;
-  max-height:132px;
   aspect-ratio:16/9;
   object-fit:cover;
-  border-radius:1rem;
-  border:1px solid var(--line);
-  overflow:hidden;
-  margin-left:auto;
-}
-@media(max-width:819px){
-  .split figure video.suite-loop{
-    max-width:100%;
-    max-height:140px;
-    margin-left:0;
-  }
-}
-@media(min-width:820px){
-.split{grid-template-columns:1.35fr .65fr}
+  border:0;
+  border-radius:0;
 }
 .loop{width:min(320px,80vw);aspect-ratio:1;object-fit:cover;mix-blend-mode:screen}
 ul.ticks{list-style:none;padding:0;display:grid;gap:1.1rem;font-weight:600}
@@ -162,10 +155,12 @@ footer{border-top:1px solid var(--line);color:var(--muted)}
   <div class="split">
     <div><p class="eyebrow">01 · Showreel</p><h2>How I cut</h2>
     <p class="lead">A quick read on my rhythm, taste and finishing.</p></div>
-    <figure style="margin:0">
-      <video class="photo suite-loop" src="img/loop/dive-in-web.mp4" poster="img/loop/dive-in-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Diving into the editing monitors"></video>
+    <div>
+      <figure class="suite-box">
+        <video class="suite-loop" src="img/loop/dive-in-web.mp4" poster="img/loop/dive-in-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Diving into the editing monitors"></video>
+      </figure>
       <figcaption><small>Where the raw material turns into a film.</small></figcaption>
-    </figure>
+    </div>
   </div>
   <div class="grid wide">
     <!-- Copy a figure block like this to add a video. Change data-src and caption. -->
@@ -175,7 +170,7 @@ footer{border-top:1px solid var(--line);color:var(--muted)}
     </figure>
   </div>
 </div></section>
-
+  
 <section id="shorts" class="alt sec-beam"><span id="work"></span><div class="wrap">
   <p class="eyebrow">02 · Shorts &amp; Reels</p><h2>My Shorts and Reels</h2>
   <p class="lead">Vertical videos I produce end to end: idea, hook, edit, captions, delivery.</p>
