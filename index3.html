@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eugene Zhizhikin — Post-Production Producer &amp; Documentary Director</title>
+<meta name="description" content="Documentary Director and Senior Post-Production Supervisor with 20+ years of experience delivering nationally broadcast and award-winning content.">
+<meta name="theme-color" content="#0a0b0d">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon.ico" sizes="any">
+<link rel="icon" href="img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0b0d;
+  --surface: #111317;
+  --surface-2: #171a20;
+  --line: #20242c;
+  --line-strong: #2e3440;
+  --text: #f0eee9;
+  --muted: #8b909a;
+  --accent: #a9c4d6;
+  --magic-blue: #52b6ff;
+  --magic-cyan: #a8e2ff;
+  --accent-dim: rgba(169, 196, 214, 0.14);
+  --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --wrap: 1240px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; background: var(--bg); }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font: 400 1rem/1.65 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+a { color: inherit; }
+img { max-width: 100%; display: block; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* Subtle cinema grain */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 28px; }
+@media (max-width: 640px) { .wrap { padding: 0 18px; } }
+
+.mono {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ============ MAGIC BLUE SECTION DIVIDERS ============ */
+.magic-divider {
+  position: relative;
+}
+.magic-divider::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(82, 182, 255, 0.15) 18%,
+    var(--magic-blue) 48%,
+    var(--magic-cyan) 50%,
+    var(--magic-blue) 52%,
+    rgba(82, 182, 255, 0.15) 82%,
+    transparent 100%
+  );
+  box-shadow: 0 0 14px rgba(82, 182, 255, 0.65), 0 0 28px rgba(82, 182, 255, 0.3);
+  transform: scaleX(0.15);
+  transform-origin: center;
+  transition: opacity 0.6s var(--ease), transform 0.9s var(--ease);
+}
+.magic-divider.lit::after {
+  opacity: 0.95;
+  transform: scaleX(1);
+  animation: magicSweep 2.4s var(--ease) both;
+}
+@keyframes magicSweep {
+  0% {
+    filter: brightness(0.8) hue-rotate(-10deg);
+    box-shadow: 0 0 8px rgba(82, 182, 255, 0.25);
+  }
+  45% {
+    filter: brightness(1.85) hue-rotate(8deg);
+    box-shadow: 0 0 20px rgba(82, 182, 255, 0.95), 0 0 42px rgba(168, 226, 255, 0.55);
+  }
+  100% {
+    filter: brightness(1);
+    box-shadow: 0 0 12px rgba(82, 182, 255, 0.45);
+  }
+}
+
+/* ============ HEADER ============ */
+header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  background: rgba(10, 11, 13, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.35s var(--ease), background 0.35s var(--ease);
+}
+header.scrolled {
+  background: rgba(10, 11, 13, 0.92);
+  border-color: var(--line);
+}
+.progress {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 2px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), var(--magic-blue), var(--magic-cyan));
+  box-shadow: 0 0 12px rgba(82, 182, 255, 0.7);
+  transition: width 0.08s linear;
+}
+header .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  gap: 20px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  min-width: 0;
+}
+.brand img { width: 26px; height: 26px; border-radius: 6px; }
+.brand strong { font-weight: 600; font-size: 0.95rem; letter-spacing: -0.01em; white-space: nowrap; }
+.spy {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 14px;
+  border-left: 1px solid var(--line-strong);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.spy b { color: var(--magic-cyan); font-weight: 500; }
+
+nav { display: flex; align-items: center; gap: 22px; }
+nav a {
+  text-decoration: none;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: color 0.2s;
+}
+nav a:hover, nav a.active { color: var(--text); }
+nav a.cta-link {
+  color: var(--text);
+  border: 1px solid var(--line-strong);
+  padding: 7px 14px;
+  border-radius: 999px;
+  transition: border-color 0.2s, background 0.2s, color 0.2s;
+}
+nav a.cta-link:hover { border-color: var(--accent); background: var(--accent); color: #0a0b0d; }
+
+@media (max-width: 900px) {
+  .spy { display: none; }
+  nav a.opt { display: none; }
+  nav { gap: 14px; }
+}
+
+/* ============ HERO ============ */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 130px 0 64px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+}
+/* Чтобы заменить шапку — просто поменяй путь в url(...) */
+.hero-bg {
+  position: absolute;
+  inset: -6% 0 0 0;
+  background: url(img/hero_BANNER_v8x2.jpg) center/cover no-repeat;
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+  z-index: 0;
+}
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 25%, rgba(10,11,13,0.18), rgba(10,11,13,0.85) 85%),
+    linear-gradient(180deg, rgba(10,11,13,0.45) 0%, rgba(10,11,13,0.22) 38%, rgba(10,11,13,0.92) 86%, var(--bg) 100%);
+  z-index: 1;
+}
+.hero .wrap { position: relative; z-index: 2; }
+.hero-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+.hero-meta .badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text);
+  padding: 6px 12px;
+  border: 1px solid rgba(240, 238, 233, 0.22);
+  border-radius: 999px;
+  background: rgba(10, 11, 13, 0.55);
+  backdrop-filter: blur(6px);
+}
+.hero-meta .badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--magic-blue);
+  box-shadow: 0 0 12px var(--magic-blue);
+}
+.hero h1 {
+  font-size: clamp(3.1rem, 9.8vw, 8.6rem);
+  line-height: 0.94;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+}
+.hero h1 .line { display: block; overflow: hidden; padding-bottom: 0.06em; }
+.hero h1 .line span {
+  display: block;
+  transform: translateY(105%);
+  animation: rise 1s var(--ease) forwards;
+}
+.hero h1 .line:nth-child(2) span { animation-delay: 0.12s; color: var(--accent); }
+@keyframes rise { to { transform: none; } }
+
+.hero-bottom {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 32px;
+  align-items: end;
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(240, 238, 233, 0.16);
+}
+.hero-lead {
+  font-size: clamp(1.08rem, 1.8vw, 1.38rem);
+  line-height: 1.45;
+  font-weight: 400;
+  max-width: 36rem;
+  color: var(--text);
+}
+.hero-lead span { display: block; color: var(--muted); font-size: 0.96rem; margin-top: 6px; }
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 12px;
+}
+@media (max-width: 820px) {
+  .hero-bottom { grid-template-columns: 1fr; align-items: start; }
+  .hero-actions { justify-content: flex-start; }
+}
+
+/* ============ BUTTONS ============ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 22px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: rgba(17, 19, 23, 0.72);
+  color: var(--text);
+  font-size: 0.92rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.25s var(--ease), background 0.25s var(--ease), border-color 0.25s var(--ease), color 0.25s var(--ease);
+}
+.btn img { width: 17px; height: 17px; transition: filter 0.25s; }
+.btn:hover { transform: translateY(-2px); border-color: var(--accent); background: var(--accent); color: #0a0b0d; }
+.btn:hover img { filter: brightness(0); }
+.btn.primary { background: var(--text); color: #0a0b0d; border-color: var(--text); }
+.btn.primary:hover { background: var(--accent); border-color: var(--accent); color: #0a0b0d; }
+.btn.small { padding: 9px 16px; font-size: 0.84rem; }
+
+/* ============ LOOPED MP4 CUES ============ */
+.loop-cue {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--bg);
+}
+.loop-cue video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  mix-blend-mode: lighten;
+  -webkit-mask-image: radial-gradient(ellipse 75% 78% at 50% 50%, #000 56%, transparent 100%);
+  mask-image: radial-gradient(ellipse 75% 78% at 50% 50%, #000 56%, transparent 100%);
+}
+.after-hero-cue {
+  padding: 26px 0;
+  border-bottom: 1px solid var(--line);
+}
+.after-hero-cue .cue-inner {
+  display: grid;
+  grid-template-columns: 152px 1fr;
+  gap: 28px;
+  align-items: center;
+}
+.after-hero-cue .loop-cue { width: 152px; aspect-ratio: 1 / 1; }
+@media (max-width: 640px) {
+  .after-hero-cue .cue-inner { grid-template-columns: 108px 1fr; gap: 16px; }
+  .after-hero-cue .loop-cue { width: 108px; }
+}
+.point-left-cue { width: 92px; aspect-ratio: 1 / 1; flex: 0 0 auto; }
+
+/* ============ INDEX BAR ============ */
+.index-bar {
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+.index-bar .wrap {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+}
+.index-bar a {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 18px 16px;
+  text-decoration: none;
+  border-right: 1px solid var(--line);
+  transition: background 0.2s;
+}
+.index-bar a:first-child { border-left: 1px solid var(--line); }
+.index-bar a:hover { background: var(--surface); }
+.index-bar a .num { font-family: var(--mono); font-size: 0.72rem; color: var(--accent); }
+.index-bar a .lbl { font-size: 0.9rem; font-weight: 500; color: var(--text); }
+@media (max-width: 860px) {
+  .index-bar .wrap { grid-template-columns: repeat(3, 1fr); }
+  .index-bar a { border-bottom: 1px solid var(--line); }
+}
+@media (max-width: 520px) { .index-bar .wrap { grid-template-columns: repeat(2, 1fr); } }
+
+/* ============ SECTIONS ============ */
+section {
+  padding: 96px 0;
+  border-bottom: 1px solid var(--line);
+}
+@media (max-width: 720px) { section { padding: 68px 0; } }
+
+.sec-head {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 32px;
+  align-items: baseline;
+  margin-bottom: 48px;
+}
+.sec-num {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.sec-num span { display: block; color: var(--muted); margin-top: 4px; }
+h2 {
+  font-size: clamp(2rem, 4.4vw, 3.4rem);
+  line-height: 1.04;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+.sec-sub {
+  color: var(--muted);
+  font-size: 1.05rem;
+  max-width: 44rem;
+  margin-top: 14px;
+}
+@media (max-width: 820px) {
+  .sec-head { grid-template-columns: 1fr; gap: 12px; margin-bottom: 34px; }
+}
+
+/* ============ METRICS ============ */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+  margin-bottom: 56px;
+}
+.stat {
+  padding: 28px 26px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+.stat .val {
+  font-size: clamp(2.2rem, 4.2vw, 3.4rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.stat .val em { font-style: normal; color: var(--accent); }
+.stat .lbl {
+  margin-top: 10px;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+@media (max-width: 720px) { .stats { grid-template-columns: 1fr; } }
+
+/* ============ ABOUT ============ */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 56px;
+  align-items: start;
+}
+.about-text p { font-size: 1.08rem; color: #d5d7dc; max-width: 42rem; }
+.about-text p + p { margin-top: 1.1em; }
+.about-list { list-style: none; margin-top: 28px; border-top: 1px solid var(--line); }
+.about-list li {
+  display: flex;
+  gap: 18px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.98rem;
+}
+.about-list li b {
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  color: var(--accent);
+  font-weight: 500;
+  min-width: 28px;
+  padding-top: 3px;
+}
+.about-open {
+  margin-top: 26px;
+  padding: 16px 20px;
+  border-left: 2px solid var(--accent);
+  background: var(--accent-dim);
+  color: var(--text);
+  font-size: 0.96rem;
+}
+.about-pic {
+  border-radius: 6px;
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  filter: grayscale(15%) contrast(1.04);
+}
+@media (max-width: 860px) {
+  .about-grid { grid-template-columns: 1fr; gap: 32px; }
+  .about-pic { aspect-ratio: 16/10; }
+}
+
+/* ============ SHOWREEL ============ */
+.showreel-box {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--surface);
+  padding: 14px;
+}
+.showreel-box .frame { border-radius: 6px; }
+.showreel-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px 6px 4px;
+}
+.showreel-meta strong { font-size: 1.05rem; letter-spacing: -0.01em; }
+
+/* ============ CTA BANDS ============ */
+.cta-band {
+  position: relative;
+  padding: 64px 0;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(90deg, rgba(10,11,13,0.96) 10%, rgba(10,11,13,0.68) 65%, rgba(10,11,13,0.5)), var(--img) center/cover no-repeat;
+}
+.cta-band.cv { --img: url(img/cta-cv.jpg); }
+.cta-band.film { --img: url(img/cta-filmography.jpg); }
+.cta-band.ai { --img: url(img/cta-ai.jpg); }
+.cta-band .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+.cta-band.ai.compact .wrap {
+  display: grid;
+  grid-template-columns: 140px 1fr auto;
+  gap: 24px;
+  align-items: center;
+}
+.cta-band.ai.compact .loop-cue { width: 140px; aspect-ratio: 1 / 1; }
+@media (max-width: 760px) {
+  .cta-band.ai.compact .wrap { grid-template-columns: 104px 1fr; }
+  .cta-band.ai.compact .btn { grid-column: 1 / -1; justify-self: start; }
+  .cta-band.ai.compact .loop-cue { width: 104px; }
+}
+.cta-band h3 {
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.cta-band p { color: var(--muted); margin-top: 6px; max-width: 34rem; }
+
+/* ============ WORK GROUPS & VIDEOS ============ */
+.work-group { margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--line); }
+.work-group:first-of-type { margin-top: 0; padding-top: 0; border-top: 0; }
+.group-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 26px;
+}
+.group-head h3 {
+  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+.group-head p { color: var(--muted); font-size: 0.94rem; margin-top: 4px; }
+
+.grid-h {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 24px;
+}
+@media (max-width: 720px) { .grid-h { grid-template-columns: 1fr; } }
+
+.grid-v {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+  gap: 18px;
+}
+@media (max-width: 720px) {
+  .grid-v {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin: 0 -18px;
+    padding: 0 18px 14px;
+    gap: 12px;
+  }
+  .grid-v .video { flex: 0 0 64%; scroll-snap-align: start; }
+}
+.swipe-hint { display: none; }
+@media (max-width: 720px) {
+  .swipe-hint { display: inline-block; margin-left: 8px; font-family: var(--mono); font-size: 0.72rem; color: var(--accent); }
+}
+
+.video {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+}
+.video.in { opacity: 1; transform: none; }
+
+.frame {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+  transition: border-color 0.25s;
+}
+.video:hover .frame { border-color: var(--line-strong); }
+.h .frame { aspect-ratio: 16/9; }
+.v .frame { aspect-ratio: 9/16; }
+
+.frame button, .frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.frame button { background: none; cursor: pointer; color: #fff; }
+.frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.84) contrast(1.04);
+  transition: transform 0.7s var(--ease), filter 0.35s var(--ease);
+}
+.frame button:hover img { transform: scale(1.045); filter: brightness(1); }
+
+.play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: rgba(10, 11, 13, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(6px);
+  transition: transform 0.25s var(--ease), background 0.25s, border-color 0.25s;
+}
+.play::after {
+  content: "";
+  position: absolute;
+  left: 24px;
+  top: 19px;
+  border-style: solid;
+  border-width: 10px 0 10px 17px;
+  border-color: transparent transparent transparent #fff;
+}
+.frame button:hover .play {
+  transform: translate(-50%, -50%) scale(1.08);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.frame button:hover .play::after { border-left-color: #0a0b0d; }
+.v .play { width: 48px; height: 48px; }
+.v .play::after { left: 19px; top: 15px; border-width: 8px 0 8px 13px; }
+
+.ph {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+}
+figcaption {
+  margin-top: 12px;
+  font-size: 0.96rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+figcaption small {
+  display: block;
+  margin-top: 3px;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+}
+
+/* ============ CONTACTS ============ */
+.contacts-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+@media (max-width: 820px) { .contacts-grid { grid-template-columns: 1fr; } }
+
+.contacts-cta h3 {
+  font-size: clamp(1.8rem, 3.6vw, 2.8rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+}
+.contacts-cta p { color: var(--muted); margin: 16px 0 28px; max-width: 28rem; }
+
+.contact-list { border-top: 1px solid var(--line); }
+.contact-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+  transition: padding-left 0.25s var(--ease), border-color 0.25s;
+}
+.contact-row:hover { padding-left: 8px; border-color: var(--accent); }
+.contact-row .left { display: flex; align-items: center; gap: 14px; }
+.contact-row img { width: 20px; height: 20px; opacity: 0.85; }
+.contact-row .lbl { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.contact-row .val { font-size: 1rem; font-weight: 500; }
+.contact-row .arr { font-family: var(--mono); color: var(--accent); font-size: 0.9rem; }
+
+footer {
+  padding: 28px 0 44px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
+}
+footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+/* ============ MODAL PLAYER ============ */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.modal.open { display: flex; }
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 6, 8, 0.88);
+  backdrop-filter: blur(10px);
+}
+.modal-box {
+  position: relative;
+  z-index: 1;
+  width: min(1080px, 100%);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.65);
+}
+.modal-box.is-vertical { width: min(440px, 100%); }
+.modal-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+}
+.modal-title {
+  font-size: 0.92rem;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.modal-controls { display: flex; gap: 8px; }
+.m-btn {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  padding: 6px 11px;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+.m-btn:hover { border-color: var(--accent); color: var(--accent); }
+.modal-stage { position: relative; aspect-ratio: 16 / 9; background: #000; }
+.modal-box.is-vertical .modal-stage { aspect-ratio: 9 / 16; max-height: 78svh; margin: 0 auto; }
+.modal-stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero h1 .line span, .video, .magic-divider::after { animation: none !important; transform: none !important; opacity: 1 !important; transition: none !important; }
+  .hero-bg { transform: none !important; }
+}
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <img src="img/favicon-32.png" alt="">
+      <strong>Eugene Zhizhikin</strong>
+      <span class="spy" id="spy"><b>01 / 06</b> — Who</span>
+    </a>
+    <nav aria-label="Main">
+      <a class="opt" href="#about">About</a>
+      <a href="#shorts">Shorts</a>
+      <a href="#youtube">YouTube</a>
+      <a class="opt" href="#snc">Series</a>
+      <a class="opt" href="#documentary">Docs</a>
+      <a class="cta-link" href="#contacts">Contact</a>
+    </nav>
+  </div>
+  <div class="progress" id="progress"></div>
+</header>
+
+<main>
+
+  <!-- ============ 01 / HERO ============ -->
+  <div class="hero magic-divider" data-section="01 / 06 — Who">
+    <div class="hero-bg" id="heroBg"></div>
+    <div class="hero-scrim"></div>
+    <div class="wrap">
+      <div class="hero-meta">
+        <span class="badge">Available for remote &amp; international projects</span>
+        <span class="mono">Novi Sad, Serbia · Worldwide</span>
+      </div>
+      <h1 aria-label="Eugene Zhizhikin">
+        <span class="line"><span>Eugene</span></span>
+        <span class="line"><span>Zhizhikin</span></span>
+      </h1>
+      <div class="hero-bottom">
+        <p class="hero-lead">
+          Post-production producer &amp; documentary director.
+          <span>20+ years delivering nationally broadcast television, award-winning documentaries, and digital content for YouTube, Instagram, and TikTok.</span>
+        </p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#showreel">Watch Showreel 2026 →</a>
+          <a class="btn" href="https://www.youtube.com/channel/UCSQugCAcKYnWQDSDVA2x2rg" target="_blank" rel="noopener">
+            <img src="img/icons/youtube.svg" alt="">YouTube
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ LOOP CUE AFTER HERO ============ -->
+  <div class="after-hero-cue magic-divider">
+    <div class="wrap cue-inner">
+      <div class="loop-cue">
+        <video data-loop-src="img/loops/heeo step.mp4" autoplay muted loop playsinline preload="metadata"></video>
+      </div>
+      <div>
+        <span class="mono">Intro cue</span>
+        <p class="sec-sub" style="margin-top:6px;">20+ years in broadcast TV and post-production — pick a format below or start with the showreel.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ INDEX NAVIGATION ============ -->
+  <div class="index-bar magic-divider">
+    <div class="wrap">
+      <a href="#about"><span class="num">01</span><span class="lbl">About</span></a>
+      <a href="#showreel"><span class="num">02</span><span class="lbl">Showreel</span></a>
+      <a href="#shorts"><span class="num">03</span><span class="lbl">Shorts &amp; Reels</span></a>
+      <a href="#youtube"><span class="num">04</span><span class="lbl">YouTube &amp; Edit</span></a>
+      <a href="#documentary"><span class="num">05</span><span class="lbl">Documentary</span></a>
+      <a href="#contacts"><span class="num">06</span><span class="lbl">Contacts</span></a>
+    </div>
+  </div>
+
+  <!-- ============ 01 / ABOUT ============ -->
+  <section id="about" class="magic-divider" data-section="01 / 06 — About">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-num">01 — Profile<span>Signal, not inventory</span></div>
+        <div><h2>From broadcast TV pipelines to agile digital storytelling.</h2></div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="val">20<em>+</em></div><div class="lbl">Years in broadcast TV &amp; digital</div></div>
+        <div class="stat"><div class="val">50<em>+</em></div><div class="lbl">Documentary films directed</div></div>
+        <div class="stat"><div class="val">0<em>→</em>1</div><div class="lbl">End-to-end post-production</div></div>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-text">
+          <p>I have directed over 50 documentary films, including internationally awarded projects, and led post-production for nationally broadcast content reaching millions of viewers.</p>
+          <p>As a Post-Producer at Channel One Russia, I managed complex production pipelines, coordinated cross-functional teams, and delivered high-quality content under tight deadlines.</p>
+          <ul class="about-list">
+            <li><b>01</b><span>Documentary storytelling and directing</span></li>
+            <li><b>02</b><span>End-to-end post-production workflows</span></li>
+            <li><b>03</b><span>Broadcast and digital content delivery (TV and YouTube)</span></li>
+            <li><b>04</b><span>Managing creative and technical teams</span></li>
+          </ul>
+          <p class="about-open">Open to international collaborations, remote projects, and production partnerships.</p>
+        </div>
+        <img class="about-pic" src="img/about.png" alt="Eugene Zhizhikin" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 02 / SHOWREEL ============ -->
+  <section id="showreel" class="magic-divider" data-section="02 / 06 — Showreel">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-num">02 — Showreel<span>Watch first</span></div>
+        <div>
+          <h2>Showreel 2026</h2>
+          <p class="sec-sub">Selected editing, post-production supervision, motion graphics, and documentary highlights.</p>
+        </div>
+      </div>
+      <div class="showreel-box">
+        <figure class="video h in" data-src="https://youtu.be/qprjjlqYIO8">
+          <div class="frame"></div>
+          <div class="showreel-meta">
+            <strong>SHOWREEL 2026 — Eugene Zhizhikin</strong>
+            <span class="mono">Post-Production · Editing · Directing</span>
+          </div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA: CV ============ -->
+  <aside class="cta-band cv magic-divider">
+    <div class="wrap">
+      <div>
+        <span class="mono">Document</span>
+        <h3>Curriculum vitae</h3>
+        <p>Roles, projects and credits in one document.</p>
+      </div>
+      <a class="btn primary" href="https://docs.google.com/document/d/1sW4NvkrpRWet-2_XR9-9_OU3rRT8LGUEBm2UbsJ-Oxw/edit?usp=sharing" target="_blank" rel="noopener">
+        <img src="img/icons/doc.svg" alt="">CV online →
+      </a>
+    </div>
+  </aside>
+
+  <!--
+    КАК ДОБАВИТЬ / УДАЛИТЬ ВИДЕО:
+    16:9 -> <figure class="video h" data-src="ССЫЛКА"><div class="frame"></div><figcaption>Title<small>Role</small></figcaption></figure>
+    9:16 -> <figure class="video v" data-src="ССЫЛКА"><div class="frame"></div></figure>
+    Вставка «влево» -> <div class="loop-cue point-left-cue"><video data-loop-src="img/loops/point_left.mp4" autoplay muted loop playsinline preload="metadata"></video></div>
+  -->
+
+  <!-- ============ 03 / SHORTS & REELS ============ -->
+  <section id="shorts" class="magic-divider" data-section="03 / 06 — Shorts">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-num">03 — Vertical<span>Shorts &amp; Reels</span></div>
+        <div>
+          <h2>Short-form vertical work</h2>
+          <p class="sec-sub">Fast-paced cuts for YouTube Shorts, Instagram Reels, and TikTok.<span class="swipe-hint">Swipe →</span></p>
+        </div>
+      </div>
+
+      <div class="grid-v">
+        <figure class="video v" data-src="https://youtube.com/shorts/kokf9gLvn7Y?feature=share"><div class="frame"></div></figure>
+        <figure class="video v" data-src="https://youtube.com/shorts/N0RhFCy0bsw?feature=share"><div class="frame"></div></figure>
+        <figure class="video v" data-src="https://youtube.com/shorts/Yg-5BU5_pwY?feature=share"><div class="frame"></div></figure>
+        <figure class="video v" data-src="https://youtube.com/shorts/jY2FNcKjv9A?feature=share"><div class="frame"></div></figure>
+        <figure class="video v" data-src="https://youtube.com/shorts/u4Elkgoxy4g?feature=share"><div class="frame"></div></figure>
+        <figure class="video v" data-src="https://youtube.com/shorts/ktgfCWl9OLk?feature=share"><div class="frame"></div></figure>
+        <figure class="video v" data-src="https://youtube.com/shorts/DwjH6vdQm6s?feature=share"><div class="frame"></div></figure>
+        <figure class="video v" data-src="https://youtube.com/shorts/OKiIr70oNYA?feature=share"><div class="frame"></div></figure>
+        <figure class="video v" data-src="https://youtube.com/shorts/Ht8GgQwVSqU?feature=share"><div class="frame"></div></figure>
+        <figure class="video v" data-src="https://youtube.com/shorts/0WaOWiVizBo?feature=share"><div class="frame"></div></figure>
+        <figure class="video v" data-src="https://youtube.com/shorts/MisHARKWlnM?feature=share"><div class="frame"></div></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 04 / YOUTUBE & WORK ============ -->
+  <section id="youtube" class="magic-divider" data-section="04 / 06 — Work">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-num">04 — Selected Work<span>Digital &amp; Commercial</span></div>
+        <div><h2>YouTube, Series &amp; Post-Production</h2></div>
+      </div>
+
+      <div class="work-group">
+        <div class="group-head"><div><h3>YouTube &amp; Promo</h3><p>Producer, cameraman, post-production.</p></div></div>
+        <div class="grid-h">
+          <figure class="video h" data-src="https://youtu.be/uDA_LEHjInI"><div class="frame"></div><figcaption>Promo for TECH5<small>producer, cameraman, post-production</small></figcaption></figure>
+          <figure class="video h" data-src="https://www.youtube.com/watch?v=DHh5XWnuelE"><div class="frame"></div><figcaption>Multicam interview<small>post-production</small></figcaption></figure>
+          <figure class="video h" data-src="https://youtu.be/SjWAG-LXajg"><div class="frame"></div><figcaption>AI-generated series<small>producer, creator, editor</small></figcaption></figure>
+          <figure class="video h" data-src="https://youtu.be/y4iUAlscDns"><div class="frame"></div><figcaption>Satisfying Content sample<small>cameraman, production, post-production</small></figcaption></figure>
+          <figure class="video h" data-src="https://youtu.be/Cs3Fvm09-XY"><div class="frame"></div><figcaption>POS Video &amp; Digital Signage Promo<small>Commercial Editing Showcase</small></figcaption></figure>
+        </div>
+      </div>
+
+      <div class="work-group">
+        <div class="group-head"><div><h3>Talking head</h3><p>Samples of long-form YouTube video. Video edit, motion graphics.</p></div></div>
+        <div class="grid-h">
+          <figure class="video h" data-src="https://www.youtube.com/watch?v=3KxfvBWL1OY"><div class="frame"></div><figcaption>Long-form YouTube video<small>video edit, motion graphics</small></figcaption></figure>
+          <figure class="video h" data-src="https://www.youtube.com/watch?v=Ymx4hwCsia4"><div class="frame"></div><figcaption>Long-form YouTube video<small>video edit, motion graphics</small></figcaption></figure>
+          <figure class="video h" data-src="https://www.youtube.com/watch?v=YYw8hmYuoUs"><div class="frame"></div><figcaption>Long-form YouTube video<small>video edit, motion graphics</small></figcaption></figure>
+          <figure class="video h" data-src="https://www.youtube.com/watch?v=_yOpttxWZF4"><div class="frame"></div><figcaption>Long-form YouTube video<small>video edit, motion graphics</small></figcaption></figure>
+        </div>
+      </div>
+
+      <div class="work-group" id="snc">
+        <div class="group-head"><div><h3>Scientists Need Coffee</h3><p>Comedy AI-generated series. | Producer, editor, screenwriter</p></div></div>
+        <div class="grid-v">
+          <figure class="video v" data-src="https://youtube.com/shorts/ygYCkZqDOqE?feature=share"><div class="frame"></div><figcaption>Episode 1<small>What Marie Curie ACTUALLY Discovered</small></figcaption></figure>
+          <figure class="video v" data-src="https://youtube.com/shorts/_bcfEeW-uZU?feature=share"><div class="frame"></div><figcaption>Episode 2<small>Mendeleev’s Secret Element!</small></figcaption></figure>
+          <figure class="video v" data-src="https://youtube.com/shorts/oqtPvcsDVf8?feature=share"><div class="frame"></div><figcaption>Episode 3<small>Heisenberg and Schrödinger Explain</small></figcaption></figure>
+          <figure class="video v" data-src="https://youtube.com/shorts/niV-bYcZbf0?feature=share"><div class="frame"></div><figcaption>Episode 4<small>How Edison STOLE Coffee from Tesla</small></figcaption></figure>
+          <figure class="video v" data-src="https://youtube.com/shorts/hW1Z8xccJ-I?feature=share"><div class="frame"></div><figcaption>Episode 5<small>Fahrenheit vs. Celsius</small></figcaption></figure>
+          <figure class="video v" data-src="https://youtube.com/shorts/Vj4LI2UAKkg?feature=share"><div class="frame"></div><figcaption>Episode 6<small>Alexander Bell: The First Call</small></figcaption></figure>
+          <figure class="video v" data-src="https://youtube.com/shorts/i-ese64nf6c?feature=share"><div class="frame"></div><figcaption>Episode 7<small>James Watt &amp; DOUBLE ARMSTRONG</small></figcaption></figure>
+          <figure class="video v" data-src="https://youtube.com/shorts/PtNHgHz7Fr0?feature=share"><div class="frame"></div><figcaption>Episode 8<small>Isaac Newton’s Ultimate Law</small></figcaption></figure>
+        </div>
+      </div>
+
+      <div class="work-group">
+        <div class="group-head"><div><h3>Music videos</h3><p>Producer, cameraman, post-production.</p></div></div>
+        <div class="grid-h">
+          <figure class="video h" data-src="https://youtu.be/LzA3O3ZDH5k"><div class="frame"></div><figcaption>BARDAK band | My nurse<small>producer, cameraman, post-production</small></figcaption></figure>
+          <figure class="video h" data-src="https://youtu.be/oUq6wtzmOsk"><div class="frame"></div><figcaption>CHPOK's band | Promo<small>producer, cameraman, post-production</small></figcaption></figure>
+          <figure class="video h" data-src="https://youtu.be/mL-Fi-RmjGc"><div class="frame"></div><figcaption>BARDAK band | BARDAK<small>producer, cameraman, post-production</small></figcaption></figure>
+        </div>
+      </div>
+
+      <div class="work-group">
+        <div class="group-head"><div><h3>Events</h3><p>Reportages, dynamic editing, and archive footage.</p></div></div>
+        <div class="grid-h">
+          <figure class="video h" data-src="https://youtu.be/9SIcyf2xGFA"><div class="frame"></div><figcaption>DUCKY: Born in 72 Hours | Biker Build-Off<small>Scriptwriter / Story Director / Editor</small></figcaption></figure>
+          <figure class="video h" data-src="https://youtu.be/hfZcUID_0rU"><div class="frame"></div><figcaption>Event reportage / Dynamic editing<small>cameraman, video-editor</small></figcaption></figure>
+          <figure class="video h" data-src="https://youtu.be/FjLEuIKTKXM"><div class="frame"></div><figcaption>Event reportage / Dynamic editing<small>cameraman, video-editor</small></figcaption></figure>
+          <figure class="video h" data-src="https://youtu.be/oA3E6eU2tj8"><div class="frame"></div><figcaption>Event reportage<small>cameraman, video-editor</small></figcaption></figure>
+          <figure class="video h" data-src="https://youtu.be/eT6pKs6Vl_4"><div class="frame"></div><figcaption>Event reportage / Dynamic editing<small>cameraman, video-editor</small></figcaption></figure>
+          <figure class="video h" data-src="https://youtu.be/jClkjRJDEFg"><div class="frame"></div><figcaption>Archive footages editing<small>post-production</small></figcaption></figure>
+          <figure class="video h" data-src="https://youtu.be/OU56xN-74go"><div class="frame"></div><figcaption>Reportage (promo reel)<small>cameraman, post-production</small></figcaption></figure>
+        </div>
+      </div>
+
+      <div class="work-group">
+        <div class="group-head"><div><h3>Motion graphics</h3><p>CGI &amp; motion design samples.</p></div></div>
+        <div class="grid-h">
+          <figure class="video h" data-src="https://youtu.be/cK_0ISCOMFI"><div class="frame"></div><figcaption>CGI package, "Boys' dream"<small>for documentary film</small></figcaption></figure>
+          <figure class="video h" data-src="https://youtu.be/uDA_LEHjInI?si=PwAWYTLdKRzqK3io"><div class="frame"></div><figcaption>CGI promo-footage<small>for YouTube-channel "TECH5"</small></figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA: AI AVATAR (COMPACT + LOOP RIGHT) ============ -->
+  <aside class="cta-band ai compact magic-divider">
+    <div class="wrap">
+      <div class="loop-cue">
+        <video data-loop-src="img/loops/hero to right.mp4" autoplay muted loop playsinline preload="metadata"></video>
+      </div>
+      <div>
+        <span class="mono">Experiment</span>
+        <h3>AI-avatar</h3>
+        <p>AI-generated avatar created and supported by me.</p>
+      </div>
+      <a class="btn" href="https://www.instagram.com/alina.own.rhythm/" target="_blank" rel="noopener">
+        <img src="img/icons/film.svg" alt="">Alina.Own.Rhythm →
+      </a>
+    </div>
+  </aside>
+
+  <!-- ============ 05 / DOCUMENTARY ============ -->
+  <section id="documentary" class="magic-divider" data-section="05 / 06 — Docs">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-num">05 — Documentary<span>Broadcast &amp; Series</span></div>
+        <div><h2>Documentary films &amp; series</h2></div>
+      </div>
+
+      <div class="work-group">
+        <div class="group-head">
+          <div><h3>Superbike. Inside</h3><p>Documentary series episodes.</p></div>
+          <a class="btn small" href="https://www.youtube.com/playlist?list=PLQ5g4fBGdn5-CpwPGsj1-8qw2yyERxINj" target="_blank" rel="noopener">
+            <img src="img/icons/list.svg" alt="">Full playlist →
+          </a>
+        </div>
+        <div class="grid-h">
+          <figure class="video h" data-src="https://youtu.be/IjQIpIX_1tw"><div class="frame"></div><figcaption>Series<small>Episode #1</small></figcaption></figure>
+          <figure class="video h" data-src="https://youtu.be/gbieDFVw4OI"><div class="frame"></div><figcaption>Series<small>Episode #2</small></figcaption></figure>
+          <figure class="video h" data-src="https://youtu.be/1VSzs4dg0gc"><div class="frame"></div><figcaption>Series<small>Episode #3</small></figcaption></figure>
+        </div>
+      </div>
+
+      <div class="work-group">
+        <div class="group-head"><div><h3>Documentary films</h3><p>Directed and post-produced for national broadcast.</p></div></div>
+        <div class="grid-h">
+          <figure class="video h" data-src="https://youtu.be/0gdMoK61gzw?si=RmTrg4ewP3OulVqZ"><div class="frame"></div><figcaption>Boy's Dream<small>writer, director</small></figcaption></figure>
+          <figure class="video h" data-src="https://www.youtube.com/watch?v=GcJwr-CGEOc"><div class="frame"></div><figcaption>Documentary film trailer "To live as meccano"<small>producer, director, screenwriter</small></figcaption></figure>
+          <figure class="video h" data-src="https://www.youtube.com/watch?v=CEoXsEIsNXU"><div class="frame"></div><figcaption>Holy Matron. Come to me as if I were alive<small>director, post-producer</small></figcaption></figure>
+          <figure class="video h" data-src="https://youtu.be/x8hXia9rRfE"><div class="frame"></div><figcaption>Indian yogas among us, and we are among them<small>director, post-producer</small></figcaption></figure>
+          <figure class="video h" data-src="https://youtu.be/lfBNRdxAgy4"><div class="frame"></div><figcaption>Tatyana Vedeneeva | Hello, I'm your Tanya!<small>director, post-producer</small></figcaption></figure>
+          <figure class="video h" data-src="https://youtu.be/OzR2yFBSdw8"><div class="frame"></div><figcaption>Oleg Yankovskiy | I have the misfortune to be immortal<small>director, post-producer</small></figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA: FILMOGRAPHY ============ -->
+  <aside class="cta-band film magic-divider">
+    <div class="wrap">
+      <div>
+        <span class="mono">Archive</span>
+        <h3>Filmography</h3>
+        <p>The full list of documentary films.</p>
+      </div>
+      <a class="btn" href="https://docs.google.com/document/d/1uKFScao8DLqXQc-5i0Qr8ww3CPjHeMcRTA2epDVJ74k/edit?usp=sharing" target="_blank" rel="noopener">
+        <img src="img/icons/film.svg" alt="">Filmography online →
+      </a>
+    </div>
+  </aside>
+
+  <!-- ============ 06 / CONTACTS ============ -->
+  <section id="contacts" class="magic-divider" data-section="06 / 06 — Contact">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-num">06 — Together<span>Start a conversation</span></div>
+        <div><h2>Contacts</h2></div>
+      </div>
+
+      <div class="contacts-grid">
+        <div class="contacts-cta">
+          <h3>Need a reliable editor or post-producer for your next project?</h3>
+          <p>Based in Novi Sad, Serbia. Working remotely worldwide.</p>
+          <a class="btn primary" href="https://t.me/EugeneZhizhikin" target="_blank" rel="noopener">Message on Telegram →</a>
+        </div>
+
+        <div class="contact-list">
+          <a class="contact-row" href="mailto:Eugene.Zhizhikin@gmail.com">
+            <div class="left"><img src="img/icons/mail.svg" alt=""><div><div class="lbl">Email</div><div class="val">Eugene.Zhizhikin@gmail.com</div></div></div>
+            <span class="arr">↗</span>
+          </a>
+          <a class="contact-row" href="tel:+381621425900">
+            <div class="left"><img src="img/icons/phone.svg" alt=""><div><div class="lbl">Phone</div><div class="val">+381 (62) 142-59-00</div></div></div>
+            <span class="arr">↗</span>
+          </a>
+          <a class="contact-row" href="https://t.me/EugeneZhizhikin" target="_blank" rel="noopener">
+            <div class="left"><img src="img/icons/telegram.svg" alt=""><div><div class="lbl">Telegram</div><div class="val">t.me/EugeneZhizhikin</div></div></div>
+            <span class="arr">↗</span>
+          </a>
+          <a class="contact-row" href="https://www.youtube.com/@eugene_zhizhikin" target="_blank" rel="noopener">
+            <div class="left"><img src="img/icons/youtube.svg" alt=""><div><div class="lbl">YouTube</div><div class="val">@eugene_zhizhikin</div></div></div>
+            <span class="arr">↗</span>
+          </a>
+          <div class="contact-row">
+            <div class="left"><img src="img/icons/pin.svg" alt=""><div><div class="lbl">Location</div><div class="val">21000, Srbija, Novi Sad, Futoska 38</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Eugene Zhizhikin</span>
+    <span>Post-production producer &amp; documentary director</span>
+  </div>
+</footer>
+
+<!-- ============ MODAL PLAYER ============ -->
+<div class="modal" id="videoModal" aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-box">
+    <div class="modal-top">
+      <div class="modal-title" id="modalTitle">Video</div>
+      <div class="modal-controls">
+        <button type="button" class="m-btn" id="modalPrev" aria-label="Previous video">←</button>
+        <button type="button" class="m-btn" id="modalNext" aria-label="Next video">→</button>
+        <button type="button" class="m-btn" data-close aria-label="Close">✕</button>
+      </div>
+    </div>
+    <div class="modal-stage" id="modalStage"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var ID = /(?:youtu\.be\/|shorts\/|embed\/|[?&]v=)([\w-]{11})/;
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 1. Build YouTube cards + modal trigger
+  var figs = Array.prototype.slice.call(document.querySelectorAll('.video'));
+  var modal = document.getElementById('videoModal');
+  var stage = document.getElementById('modalStage');
+  var box = modal.querySelector('.modal-box');
+  var titleEl = document.getElementById('modalTitle');
+  var currentIndex = -1;
+
+  function getTitle(fig) {
+    var strong = fig.querySelector('.showreel-meta strong');
+    var cap = fig.querySelector('figcaption');
+    return (strong ? strong.textContent : cap ? cap.firstChild.textContent : 'YouTube video').trim().replace(/"/g, '');
+  }
+
+  function openModal(idx) {
+    if (idx < 0 || idx >= figs.length) return;
+    currentIndex = idx;
+    var fig = figs[idx];
+    var m = (fig.dataset.src || '').match(ID);
+    if (!m) return;
+    box.classList.toggle('is-vertical', fig.classList.contains('v'));
+    titleEl.textContent = getTitle(fig);
+    stage.innerHTML =
+      '<iframe src="https://www.youtube-nocookie.com/embed/' + m[1] +
+      '?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    stage.innerHTML = '';
+    document.body.style.overflow = '';
+    currentIndex = -1;
+  }
+
+  figs.forEach(function(fig, idx){
+    var frame = fig.querySelector('.frame');
+    var m = (fig.dataset.src || '').match(ID);
+    if (!frame) return;
+    if (!m) { frame.innerHTML = '<div class="ph">Video coming soon</div>'; return; }
+    var title = getTitle(fig);
+    frame.innerHTML =
+      '<button type="button" aria-label="Play: ' + title + '">' +
+        '<img src="https://i.ytimg.com/vi/' + m[1] + '/hqdefault.jpg" alt="" loading="lazy">' +
+        '<span class="play"></span>' +
+      '</button>';
+    frame.querySelector('button').addEventListener('click', function(){ openModal(idx); });
+  });
+
+  modal.querySelectorAll('[data-close]').forEach(function(el){ el.addEventListener('click', closeModal); });
+  document.getElementById('modalPrev').addEventListener('click', function(){ openModal((currentIndex - 1 + figs.length) % figs.length); });
+  document.getElementById('modalNext').addEventListener('click', function(){ openModal((currentIndex + 1) % figs.length); });
+  document.addEventListener('keydown', function(e){
+    if (!modal.classList.contains('open')) return;
+    if (e.key === 'Escape') closeModal();
+    if (e.key === 'ArrowLeft') openModal((currentIndex - 1 + figs.length) % figs.length);
+    if (e.key === 'ArrowRight') openModal((currentIndex + 1) % figs.length);
+  });
+
+  // 2. Looped MP4 cues (autoplay/pause by visibility)
+  var loopVideos = document.querySelectorAll('video[data-loop-src]');
+  loopVideos.forEach(function(v){
+    v.src = v.dataset.loopSrc;
+    v.muted = true; v.loop = true; v.playsInline = true;
+    if (!reduced) v.play().catch(function(){});
+  });
+
+  // 3. Reveal videos + Magic Blue divider sweep on scroll & reload
+  var dividers = Array.prototype.slice.call(document.querySelectorAll('.magic-divider'));
+
+  function pulseDivider(el) {
+    el.classList.remove('lit');
+    void el.offsetWidth;
+    el.classList.add('lit');
+  }
+
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if (!e.isIntersecting) return;
+        var t = e.target;
+        if (t.classList.contains('video')) { t.classList.add('in'); io.unobserve(t); }
+        if (t.classList.contains('magic-divider')) { pulseDivider(t); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+
+    figs.forEach(function(f, i){
+      if (f.classList.contains('in')) return;
+      f.style.transitionDelay = (i % 3) * 70 + 'ms';
+      io.observe(f);
+    });
+    dividers.forEach(function(d){ io.observe(d); });
+
+    var vio = new IntersectionObserver(function(es){
+      if (reduced) return;
+      es.forEach(function(e){
+        if (e.isIntersecting) e.target.play().catch(function(){});
+        else e.target.pause();
+      });
+    }, { threshold: 0.15 });
+    loopVideos.forEach(function(v){ vio.observe(v); });
+  } else {
+    figs.forEach(function(f){ f.classList.add('in'); });
+    dividers.forEach(function(d){ d.classList.add('lit'); });
+  }
+
+  // Cascade pulse on initial load / refresh
+  dividers.forEach(function(d, idx){
+    var r = d.getBoundingClientRect();
+    if (r.top < window.innerHeight * 1.15) {
+      setTimeout(function(){ pulseDivider(d); }, 180 + idx * 140);
+    }
+  });
+
+  // 4. Header progress, parallax & section spy
+  var hd = document.querySelector('header');
+  var progress = document.getElementById('progress');
+  var heroBg = document.getElementById('heroBg');
+  var spy = document.getElementById('spy');
+  var sections = Array.prototype.slice.call(document.querySelectorAll('[data-section]'));
+
+  function onScroll(){
+    var y = window.scrollY;
+    var docH = document.documentElement.scrollHeight - window.innerHeight;
+    hd.classList.toggle('scrolled', y > 12);
+    if (progress && docH > 0) progress.style.width = Math.min(100, (y / docH) * 100) + '%';
+    if (heroBg && !reduced && y < window.innerHeight * 1.2) {
+      heroBg.style.transform = 'translate3d(0,' + (y * 0.16) + 'px,0)';
+    }
+    var cur = sections[0];
+    for (var i = 0; i < sections.length; i++) {
+      if (sections[i].getBoundingClientRect().top <= 160) cur = sections[i];
+    }
+    if (cur && spy) {
+      var parts = cur.dataset.section.split(' — ');
+      spy.innerHTML = '<b>' + parts[0] + '</b> — ' + (parts[1] || '');
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+</body>
+</html>
