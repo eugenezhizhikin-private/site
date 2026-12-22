@@ -137,10 +137,10 @@ footer{border-top:1px solid var(--line);color:var(--muted)}
 
 <section id="showreel" class="sec-beam"><div class="wrap">
   <div class="split">
-    <div><p class="eyebrow">01 · Showreel</p><h2>Watch me work</h2>
-    <p class="lead">My range in one place: pace, structure and finish, before we talk.</p></div>
+    <div><p class="eyebrow">01 · Showreel</p><h2>How I cut</h2>
+    <p class="lead">A quick read on my rhythm, taste and finishing.</p></div>
     <figure style="margin:0"><img class="photo" src="img/edit-suite.jpg" alt="My workspace" loading="lazy">
-    <figcaption><small>Where the final cut happens</small></figcaption></figure>
+    <figcaption><small>Where the raw material turns into a film.</small></figcaption></figure>
   </div>
   <div class="grid wide">
     <!-- Copy a figure block like this to add a video. Change data-src and caption. -->
@@ -336,17 +336,41 @@ footer{border-top:1px solid var(--line);color:var(--muted)}
 </div>
 <script>
 // Thumbnails are built from the YouTube link in data-src. Nothing to edit here.
-function ytId(url){var m=url.match(/(?:youtu\.be\/|shorts\/|watch\?v=)([\w-]{11})/);return m?m[1]:null}
+function ytId(url){
+  if(!url)return null;
+  var m=String(url).trim().match(/(?:youtu\.be\/|shorts\/|embed\/|[?&]v=)([\w-]{11})/);
+  return m?m[1]:null;
+}
 var figs=Array.prototype.slice.call(document.querySelectorAll('figure.video'));
 var cur=-1;
 figs.forEach(function(f,i){
   var id=ytId(f.dataset.src),btn=f.querySelector('.thumb');
-  if(id&&btn){var img=document.createElement('img');img.loading='lazy';img.alt='';
-    img.src='https://i.ytimg.com/vi/'+id+(f.classList.contains('v')?'/oardefault.jpg':'/hqdefault.jpg');
-    img.onerror=function(){img.src='https://i.ytimg.com/vi/'+id+'/hqdefault.jpg'};
-    btn.appendChild(img);
-    btn.addEventListener('click',function(){openPlayer(i)});
+  if(!btn)return;
+  if(!id){
+    btn.innerHTML='<span style="position:relative;z-index:2;font-size:.85rem;color:#a7b4c2">Bad YouTube URL</span>';
+    return;
   }
+  var img=document.createElement('img');
+  img.loading='lazy';
+  img.alt='';
+  img.dataset.ytFallback='0';
+  img.src='https://i.ytimg.com/vi/'+id+(f.classList.contains('v')?'/oardefault.jpg':'/hqdefault.jpg');
+  img.onerror=function(){
+    if(img.dataset.ytFallback==='1')return;
+    img.dataset.ytFallback='1';
+    img.src='https://i.ytimg.com/vi/'+id+'/hqdefault.jpg';
+  };
+  btn.appendChild(img);
+  btn.addEventListener('click',function(){openPlayer(i)});
+});
+
+var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('video.loop').forEach(function(v){
+  v.muted=true;v.defaultMuted=true;v.loop=true;v.playsInline=true;
+  v.addEventListener('error',function(){
+    console.warn('Loop video failed:',v.currentSrc||v.getAttribute('src'),v.error);
+  });
+  if(!reduced){var p=v.play();if(p&&p.catch)p.catch(function(){});}
 });
 var modal=document.getElementById('modal'),box=document.getElementById('modal-box'),frame=document.getElementById('modal-frame');
 function openPlayer(i){
