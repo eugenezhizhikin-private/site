@@ -76,6 +76,29 @@ figure.h .thumb{aspect-ratio:16/9}figure.v .thumb{aspect-ratio:9/16}
 figcaption{margin-top:.6rem}figcaption strong{display:block}figcaption small{color:var(--muted)}
 .split{display:grid;gap:2.5rem;align-items:center}@media(min-width:820px){.split{grid-template-columns:1fr 1fr}}
 .split img.photo{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:1rem;border:1px solid var(--line)}
+.split{align-items:center}
+.split figure video.suite-loop{
+  display:block;
+  width:100%;
+  max-width:340px;
+  max-height:132px;
+  aspect-ratio:16/9;
+  object-fit:cover;
+  border-radius:1rem;
+  border:1px solid var(--line);
+  overflow:hidden;
+  margin-left:auto;
+}
+@media(max-width:819px){
+  .split figure video.suite-loop{
+    max-width:100%;
+    max-height:140px;
+    margin-left:0;
+  }
+}
+@media(min-width:820px){
+.split{grid-template-columns:1.35fr .65fr}
+}
 .loop{width:min(320px,80vw);aspect-ratio:1;object-fit:cover;mix-blend-mode:screen}
 ul.ticks{list-style:none;padding:0;display:grid;gap:1.1rem;font-weight:600}
 ul.ticks li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 10px var(--teal);margin-right:.8rem}
