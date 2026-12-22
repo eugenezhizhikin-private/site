@@ -354,7 +354,7 @@ figs.forEach(function(f,i){
   img.loading='lazy';
   img.alt='';
   img.dataset.ytFallback='0';
-  img.src='https://i.ytimg.com/vi/'+id+(f.classList.contains('v')?'/oardefault.jpg':'/hqdefault.jpg');
+  img.src='https://i.ytimg.com/vi/'+id+'/hqdefault.jpg';
   img.onerror=function(){
     if(img.dataset.ytFallback==='1')return;
     img.dataset.ytFallback='1';
