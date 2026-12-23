@@ -1,17 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T65FHGLB"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T65FHGLB"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Eugene Zhizhikin, post-production producer</title>
 <meta name="description" content="Documentary director and post-production producer. Shorts, YouTube, documentary, AI series.">
 <meta name="theme-color" content="#0b0e13">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-50YY41ZTYN"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-50YY41ZTYN');
+</script>
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="img/favicon.ico" sizes="any">
 <link rel="icon" href="img/favicon-32.png" type="image/png" sizes="32x32">
@@ -460,6 +463,35 @@ function centreFromHash(){
 }
 window.addEventListener('hashchange',centreFromHash);
 window.addEventListener('load',function(){setTimeout(centreFromHash,60)});
+  document.addEventListener('click', function (e) {
+  if (typeof gtag !== 'function') return;
+
+  var videoFig = e.target.closest('figure.video');
+  if (videoFig) {
+    var titleEl = videoFig.querySelector('figcaption strong');
+    var title = (titleEl && titleEl.textContent.trim()) || videoFig.id || 'video';
+    var src = videoFig.getAttribute('data-src') || '';
+    gtag('event', 'portfolio_video_open', {
+      video_title: title,
+      video_id: videoFig.id || '',
+      video_url: src
+    });
+    return;
+  }
+
+  var link = e.target.closest('a[href]');
+  if (link) {
+    var href = link.getAttribute('href') || '';
+    if (href.indexOf('mailto:') === 0) {
+      gtag('event', 'contact_click', { method: 'email' });
+    } else if (link.hostname && link.hostname !== location.hostname) {
+      gtag('event', 'outbound_click', {
+        url: link.href,
+        link_text: (link.textContent || '').trim().slice(0, 80)
+      });
+    }
+  }
+});
 </script>
 </body>
 </html>
